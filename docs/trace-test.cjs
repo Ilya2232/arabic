@@ -1,0 +1,13 @@
+const {chromium}=require('playwright')
+;(async()=>{const b=await chromium.launch()
+try{
+const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true})
+await p.goto(require('url').pathToFileURL('docs/phone.svg').href)
+await p.locator('svg').screenshot({path:'shots/qr.png'})
+await p.goto(require('url').pathToFileURL('docs/Arabic.html').href)
+await p.getByText('Как писать в тетради').tap()
+await p.evaluate(()=>{for(let i=0;i<28;i++){notebook(Math.floor(i/4),i%4);for(const t of document.querySelectorAll('text')){let r=t.getBBox();if(r.x<0||r.y+r.height>t.ownerSVGElement.viewBox.baseVal.height+12)console.log(i,r.y+r.height)}}notebook(0,1)})
+await p.screenshot({path:'shots/notebook.png'})
+await p.locator('canvas').tap()
+console.log(await p.evaluate(()=>{const c=()=>main.querySelector('canvas').getContext('2d').getImageData(0,0,960,528).data.some(Boolean);let a=c();clearInk();return [a,c()]}))
+}finally{await b.close()}})()

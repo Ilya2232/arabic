@@ -1,0 +1,20 @@
+(node:24608) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+## Итог проверки сайта
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Автоматическая проверка прошла: ошибок и признаков «сделано нейросетью» не найдено.
+
+### Исправлено и не исправлено
+
+Сознательно оставленного нет: всё найденное нужно исправить.
+
+### Что нужно от заказчика
+
+- фотографии: какие кадры снять — сказано в шаге 7
+- картинка для превью ссылки
+
+### Следующий шаг
+
+Показать сайт заказчику по ссылке на согласование (шаг 10) и собрать то, что перечислено выше.
+
+Скриншоты 390 и 1440 — в папке shots: проверь глазами пункты из списка «Глазами» в docs/priemka.md.
